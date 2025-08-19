@@ -1,0 +1,46 @@
+data "aws_ami" "joindevops" {
+
+  most_recent      = true
+  owners           = ["973714476881"]
+
+  filter {
+        name   = "name"
+        values = ["RHEL-9-DevOps-Practice"]
+  }
+
+  filter {
+        name   = "root-device-type"
+        values = ["ebs"]
+    }
+     filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
+
+
+
+data "aws_ssm_parameter" "private_subnet_ids" {
+ name  = "/${var.project}/${var.environment}/private_subnet_ids"  
+
+  # from the /00-vpc/ module parameters.tf we should access the vpc_id for the for the sg_group
+}
+
+data "aws_ssm_parameter" "sg_id" {
+  name  = "/${var.project}/${var.environment}/${var.component}_sg_id"
+
+}
+
+data "aws_ssm_parameter" "vpc_id" {
+  name  = "/${var.project}/${var.environment}/vpc_id"
+
+}
+
+data "aws_ssm_parameter" "backend_alb_listener_arn" {
+  name = "/${var.project}/${var.environment}/backend_alb_listener_arn"
+}
+
+data "aws_ssm_parameter" "frontend_alb_listener_arn" {
+  name = "/${var.project}/${var.environment}/frontend_alb_listener_arn"
+}
